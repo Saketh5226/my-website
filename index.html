@@ -3,25 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My First Website</title>
-  <!-- This line connects your CSS file -->
+  <title>Happy Birthday! 🎂</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="card">
-    <h1>Hello, World! 👋</h1>
-    <p>Welcome to my very first live website. I built this using HTML and CSS.</p>
-    <button id="greetBtn">Click Me!</button>
-    <p id="message"></p>
+  <!-- Screen 1: Playful Brotherly Intro -->
+  <div class="container" id="intro-screen">
+    <div class="badge">TOP SECRET // SIBLING ACCESS ONLY</div>
+    <h1>Happy Birthday, Sis! 🎉</h1>
+    <p class="subtitle">Before you unlock your birthday message, answer one quick question honestly...</p>
+    
+    <div class="question-box">
+      <p class="question">Who is officially the smarter, cooler sibling?</p>
+      <div class="btn-group">
+        <button id="bro-btn" class="btn primary">Obviously You (My Brother) 😎</button>
+        <button id="sis-btn" class="btn secondary">Me, Clearly 👑</button>
+      </div>
+      <p id="tease-msg" class="tease-text"></p>
+    </div>
   </div>
 
-  <!-- Simple JavaScript built right in for button interaction -->
+  <!-- Screen 2: The Actual Birthday Card & Memories (Hidden at first) -->
+  <div class="container hidden" id="card-screen">
+    <div class="confetti-banner">✨ LEVEL UP DAY ✨</div>
+    <h1>To My Favorite Trouble-Maker</h1>
+    
+    <!-- Photo Frame (Replace photo1.jpg with your actual photo filename) -->
+    <div class="photo-frame">
+      <img src="photo1.jpg" alt="Us together" onerror="this.style.display='none'">
+      <p class="caption">Still stuck with me for life 🤝</p>
+    </div>
+
+    <div class="letter">
+      <p>Happy Birthday!</p>
+      <p>
+        Even though I roast you 90% of the time, I’m genuinely proud of everything you’re doing. 
+        No matter where life takes us, I’ve always got your back—unless you take the last slice of food, then we have a problem.
+      </p>
+      <p>Have the best year ahead. Treat incoming soon! 🍕</p>
+      <p class="sign-off">— Your Brother</p>
+    </div>
+
+    <button id="celebrate-btn" class="btn primary">Tap for Extra Birthday Luck 🎈</button>
+    <p id="luck-counter" class="luck-text"></p>
+  </div>
+
   <script>
-    const btn = document.getElementById("greetBtn");
-    const msg = document.getElementById("message");
-    btn.addEventListener("click", () => {
-      msg.textContent = "🎉 It works! Thanks for visiting my site!";
+    const sisBtn = document.getElementById("sis-btn");
+    const broBtn = document.getElementById("bro-btn");
+    const teaseMsg = document.getElementById("tease-msg");
+    const introScreen = document.getElementById("intro-screen");
+    const cardScreen = document.getElementById("card-screen");
+    const celebrateBtn = document.getElementById("celebrate-btn");
+    const luckCounter = document.getElementById("luck-counter");
+
+    const excuses = [
+      "Nice try, button temporarily broken 🚫",
+      "System error: Factually incorrect 😂",
+      "Come on, it's your birthday, don't lie!",
+      "Okay fine, click the other button to get your card!"
+    ];
+    let clickCount = 0;
+
+    // Playful dodge/tease when she clicks "Me, Clearly"
+    sisBtn.addEventListener("click", () => {
+      teaseMsg.textContent = excuses[clickCount % excuses.length];
+      clickCount++;
+      // Slightly move the button on screen
+      const randomX = (Math.random() - 0.5) * 80;
+      const randomY = (Math.random() - 0.5) * 40;
+      sisBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    });
+
+    // Unlock the real card when she clicks the brother button
+    broBtn.addEventListener("click", () => {
+      introScreen.classList.add("hidden");
+      cardScreen.classList.remove("hidden");
+    });
+
+    // Fun interactive counter on the card
+    let wishes = 0;
+    celebrateBtn.addEventListener("click", () => {
+      wishes++;
+      luckCounter.textContent = `🎉 +${wishes} Birthday Luck & Good Vibes added!`;
     });
   </script>
 
