@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My First Website</title>
+  <!-- This line connects your CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card">
+    <h1>Hello, World! 👋</h1>
+    <p>Welcome to my very first live website. I built this using HTML and CSS.</p>
+    <button id="greetBtn">Click Me!</button>
+    <p id="message"></p>
+  </div>
+
+  <!-- Simple JavaScript built right in for button interaction -->
+  <script>
+    const btn = document.getElementById("greetBtn");
+    const msg = document.getElementById("message");
+    btn.addEventListener("click", () => {
+      msg.textContent = "🎉 It works! Thanks for visiting my site!";
+    });
+  </script>
+
+</body>
+</html>
