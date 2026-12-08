@@ -145,7 +145,7 @@ body {
   font-weight: 700;
 }
 
-/* STAGE 4: Very Light Blue Reveal & Letter-by-Letter Text */
+/* STAGE 4: Very Light Blue Reveal & Paragraph Layout */
 #stage-banner {
   background: #f5f0e6;
   text-align: center;
@@ -168,35 +168,41 @@ body {
 .banner-content {
   position: relative;
   z-index: 2;
-  max-width: 400px;
-  width: 100%;
-  padding: 0 14px;
+  max-width: 440px;
+  width: 92%;
+  margin: 0 auto;
+  padding: 28px 22px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  box-shadow: 0 18px 40px rgba(2, 132, 199, 0.12);
 }
 
 .wish-text {
   font-family: 'Playfair Display', serif;
   font-style: italic;
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   color: #0284c7;
   opacity: 0;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.3rem;
   animation: softFadeUp 0.5s ease 0.4s forwards;
 }
 
 .big-title {
   font-family: 'Playfair Display', serif;
-  font-size: 2.5rem;
+  font-size: 2.7rem;
   line-height: 1.15;
   color: #0c4a6e;
-  min-height: 3rem;
-  margin-bottom: 0.55rem;
+  min-height: 3.1rem;
+  margin-bottom: 0.6rem;
 }
 
 .underline {
   width: 130px;
   height: 3.5px;
-  background: #38bdf8;
-  margin: 0 auto 1rem;
+  background: linear-gradient(90deg, #38bdf8, #0284c7);
+  margin: 0 auto 1.2rem;
   border-radius: 2px;
   transform: scaleX(0);
   transition: transform 0.45s ease;
@@ -209,37 +215,53 @@ body {
 .pookie-text {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 600;
-  font-size: 1rem;
-  line-height: 1.55;
+  font-size: 1.02rem;
+  line-height: 1.7;
   color: #0369a1;
-  min-height: 7.5rem;
-  margin-bottom: 1.4rem;
+  max-width: 360px;
+  margin: 0 auto 1.6rem;
+  min-height: 8.5rem;
+  white-space: normal;
+  word-wrap: break-word;
 }
 
 .next-btn {
-  background: #0284c7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
   color: #ffffff;
   border: none;
-  padding: 12px 28px;
+  padding: 14px 32px;
   border-radius: 999px;
-  font-size: 0.95rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
   font-weight: 700;
+  letter-spacing: 0.3px;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3);
-  animation: softFadeUp 0.4s ease forwards;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: softFadeUp 0.4s ease forwards, btnGlow 2s infinite alternate;
+}
+
+.next-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.45);
 }
 
 .next-btn.hidden {
   display: none;
 }
 
-/* STAGE 5: Final Photo & Brotherly Letter */
+/* STAGE 5: Final Photo, Letter & Gift Voucher */
 #stage-final {
   position: relative;
   min-height: 100vh;
   background: radial-gradient(circle at top, #1e293b, #0f172a);
   color: #f8fafc;
   overflow-y: auto;
+  padding: 28px 16px 40px;
   animation: fadeIn 0.7s ease;
 }
 
@@ -247,7 +269,7 @@ body {
   background: rgba(30, 41, 59, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 22px;
-  padding: 2rem;
+  padding: 1.8rem;
   max-width: 430px;
   width: 100%;
   text-align: center;
@@ -267,7 +289,7 @@ body {
 }
 
 .final-card h2 {
-  font-size: 1.6rem;
+  font-size: 1.55rem;
   margin-bottom: 1rem;
 }
 
@@ -299,6 +321,7 @@ body {
   line-height: 1.6;
   font-size: 0.95rem;
   color: #cbd5e1;
+  margin-bottom: 1.4rem;
 }
 
 .letter p + p {
@@ -311,6 +334,98 @@ body {
   text-align: right;
 }
 
+/* Gift Voucher Claim Ticket Styling */
+.voucher-box {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
+  border: 2px dashed #38bdf8;
+  border-radius: 18px;
+  padding: 1.35rem 1.2rem;
+  text-align: center;
+  position: relative;
+}
+
+.voucher-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.voucher-tag {
+  color: #fbbf24;
+}
+
+.voucher-valid {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.voucher-box h3 {
+  font-size: 1.15rem;
+  color: #ffffff;
+  margin-bottom: 0.35rem;
+}
+
+.voucher-sub {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin-bottom: 0.9rem;
+}
+
+.gift-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: #0f172a;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.92rem;
+  outline: none;
+  margin-bottom: 0.65rem;
+  transition: border-color 0.2s ease;
+}
+
+.gift-input:focus {
+  border-color: #38bdf8;
+}
+
+.gift-input::placeholder {
+  color: #64748b;
+}
+
+.gift-error {
+  color: #fbbf24;
+  font-size: 0.8rem;
+  min-height: 18px;
+  margin-bottom: 0.5rem;
+}
+
+.claim-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: #ffffff;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(34, 197, 94, 0.3);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.claim-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
 /* Keyframe Animations */
 @keyframes expandFill {
   0% { transform: translate(-50%, -50%) scale(0); }
@@ -320,6 +435,11 @@ body {
 @keyframes softFadeUp {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes btnGlow {
+  from { box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3); }
+  to { box-shadow: 0 12px 28px rgba(14, 165, 233, 0.55); }
 }
 
 @keyframes fadeIn {
