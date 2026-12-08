@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>A Surprise For Chitti Fellow 🎁</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -45,7 +45,7 @@
     </div>
   </div>
 
-  <!-- STAGE 5: Your Final Brotherly Photo & Letter -->
+  <!-- STAGE 5: Your Final Brotherly Photo, Letter & Gift Voucher -->
   <div id="stage-final" class="stage">
     <div class="final-card">
       <div class="badge">✨ OFFICIAL SIBLING EDITION ✨</div>
@@ -65,6 +65,25 @@
         <p>Have the best year ahead. Treat incoming soon! 🍕</p>
         <p class="sign-off">— Potti Fellow</p>
       </div>
+
+      <!-- IDEA 1: OFFICIAL GIFT CLAIM VOUCHER -->
+      <div class="voucher-box">
+        <div class="voucher-header">
+          <span class="voucher-tag">🎟️ OFFICIAL BIRTHDAY VOUCHER</span>
+          <span class="voucher-valid">VALID TODAY ONLY</span>
+        </div>
+        <h3>What do you want for your Birthday?</h3>
+        <p class="voucher-sub">Type your wish below and send it straight to Potti Fellow:</p>
+        <input 
+          type="text" 
+          id="gift-input" 
+          class="gift-input" 
+          placeholder="e.g., Biryani treat, a new outfit, chocolates..."
+        >
+        <p id="gift-error" class="gift-error"></p>
+        <button id="claim-gift-btn" class="claim-btn">Claim My Gift via WhatsApp 🎁</button>
+      </div>
+
     </div>
   </div>
 
@@ -298,6 +317,26 @@
 
     document.getElementById('next-to-letter-btn').addEventListener('click', () => {
       showStage('stage-final');
+    });
+
+    // ==========================================
+    // STAGE 5: WHATSAPP GIFT VOUCHER CLAIM
+    // ==========================================
+    document.getElementById('claim-gift-btn').addEventListener('click', () => {
+      const wish = document.getElementById('gift-input').value.trim();
+      const errorEl = document.getElementById('gift-error');
+
+      if (!wish) {
+        errorEl.textContent = "Type what you want first, Chitti Fellow! 😄";
+        return;
+      }
+
+      errorEl.textContent = "";
+      const phoneNumber = "917675875226";
+      const message = `Hey Potti Fellow! 🎂 For my birthday, I officially claim my gift voucher: *${wish}* 🎁✨`;
+      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+      
+      window.open(whatsappUrl, '_blank');
     });
   </script>
 </body>
