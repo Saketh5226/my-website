@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A Surprise For You 🎁</title>
+  <title>A Surprise For Chitti Fellow 🎁</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,8 +18,8 @@
     <div class="gift-card">
       <div class="gift-icon">🎁</div>
       <p class="eyebrow">A SURPRISE FOR</p>
-      <h1 class="script-name">[Sister's Name]</h1>
-      <p class="made-by">[Your Name] made this — just for you.</p>
+      <h1 class="script-name">Chitti Fellow</h1>
+      <p class="made-by">Potti Fellow made this — just for you.</p>
       <button id="unwrap-btn" class="glow-btn">Unwrap it</button>
       <p class="hint">🔊 Turn up your volume / tap to start</p>
     </div>
@@ -33,17 +33,15 @@
     <p class="bottom-instruction">PULL &amp; RELEASE THE ARROW TO HIT THE CAKE</p>
   </div>
 
-  <!-- STAGE 4: Expanding Light Blue Reveal & Letter-by-Letter "Happy Birthday" -->
+  <!-- STAGE 4: Very Light Blue Reveal & Letter-by-Letter Meme Wish -->
   <div id="stage-banner" class="stage">
     <div id="blue-expand-circle" class="expand-circle"></div>
     <div class="banner-content">
       <p class="wish-text">make a wish...</p>
-      <h1 class="big-title" id="animated-birthday-text">
-        <span class="word" id="word-happy">Happy</span>
-        <span class="word" id="word-birthday">Birthday</span>
-      </h1>
-      <div class="underline"></div>
-      <p class="sub-wish">to someone worth celebrating</p>
+      <h1 class="big-title" id="typing-title"></h1>
+      <div class="underline" id="banner-line"></div>
+      <p class="pookie-text" id="typing-pookie"></p>
+      <button id="next-to-letter-btn" class="next-btn hidden">Open Your Card →</button>
     </div>
   </div>
 
@@ -59,13 +57,13 @@
       </div>
 
       <div class="letter">
-        <p>Happy Birthday!</p>
+        <p>Happy Birthday, Chitti Fellow!</p>
         <p>
           Even though I roast you 90% of the time, I’m genuinely proud of everything you’re doing. 
           No matter where life takes us, I’ve always got your back—unless you take the last slice of food, then we have a problem.
         </p>
         <p>Have the best year ahead. Treat incoming soon! 🍕</p>
-        <p class="sign-off">Potti Fellow</p>
+        <p class="sign-off">— Potti Fellow</p>
       </div>
     </div>
   </div>
@@ -74,20 +72,6 @@
     function showStage(id) {
       document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
-    }
-
-    // Split "Happy" and "Birthday" into individual animated letter spans
-    function splitLetters(elementId, startDelay) {
-      const el = document.getElementById(elementId);
-      const text = el.textContent.trim();
-      el.innerHTML = '';
-      text.split('').forEach((char, index) => {
-        const span = document.createElement('span');
-        span.textContent = char;
-        span.className = 'letter-pop';
-        span.style.animationDelay = `${startDelay + index * 0.08}s`;
-        el.appendChild(span);
-      });
     }
 
     // ==========================================
@@ -219,14 +203,12 @@
       function drawSling() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        // Bow arc
         ctx.strokeStyle = '#334155';
         ctx.lineWidth = 4;
         ctx.beginPath();
         ctx.arc(anchor.x, anchor.y, 42, -Math.PI * 0.75, Math.PI * 0.25);
         ctx.stroke();
 
-        // Elastic string
         ctx.strokeStyle = '#94a3b8';
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -266,7 +248,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // Hit detection
         if (arrow.fired && Math.hypot(arrow.x - targetX, arrow.y - targetY) < 55) {
           triggerBirthdayReveal();
           return;
@@ -280,20 +261,44 @@
     }
 
     // ==========================================
-    // STAGE 4 -> STAGE 5: EXPANDING LIGHT BLUE & FORMING TEXT
+    // STAGE 4: LETTER-BY-LETTER REVEAL + POOKIE MEME
     // ==========================================
-    function triggerBirthdayReveal() {
-      // Prepare letter-by-letter spans before showing Stage 4
-      splitLetters('word-happy', 0.7);
-      splitLetters('word-birthday', 1.15);
+    function typeTextLetterByLetter(element, text, speedMs, callback) {
+      element.textContent = '';
+      let i = 0;
+      const timer = setInterval(() => {
+        element.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) {
+          clearInterval(timer);
+          if (callback) callback();
+        }
+      }, speedMs);
+    }
 
+    function triggerBirthdayReveal() {
       showStage('stage-banner');
 
-      // Transition to final card after the full reveal finishes
+      const titleEl = document.getElementById('typing-title');
+      const pookieEl = document.getElementById('typing-pookie');
+      const lineEl = document.getElementById('banner-line');
+      const nextBtn = document.getElementById('next-to-letter-btn');
+
       setTimeout(() => {
-        showStage('stage-final');
-      }, 4200);
+        typeTextLetterByLetter(titleEl, "Happy Birthday", 75, () => {
+          lineEl.classList.add('show-line');
+
+          const memeLine = "my pookie wookie cutie patootie gorgeous kitten honey bun sweet vanilla cake chocolate ice cream with hot chocolate drizzle with a cherry on top patootie natutie gorgeous majestic beauty 😂🎂";
+          typeTextLetterByLetter(pookieEl, memeLine, 22, () => {
+            nextBtn.classList.remove('hidden');
+          });
+        });
+      }, 700);
     }
+
+    document.getElementById('next-to-letter-btn').addEventListener('click', () => {
+      showStage('stage-final');
+    });
   </script>
 </body>
 </html>
