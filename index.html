@@ -15,12 +15,11 @@
 
   <!-- STAGE 2: Dark Gift Card ("Unwrap it") -->
   <div id="stage-unwrap" class="stage">
-    <div class="stars"></div>
     <div class="gift-card">
       <div class="gift-icon">🎁</div>
       <p class="eyebrow">A SURPRISE FOR</p>
-      <h1 class="script-name">[Sister's Name]</h1>
-      <p class="made-by">[Your Name] made this — just for you.</p>
+      <h1 class="script-name">Chitti Fellow</h1>
+      <p class="made-by">Potti Fellow made this — just for you.</p>
       <button id="unwrap-btn" class="glow-btn">Unwrap it</button>
       <p class="hint">🔊 Turn up your volume / tap to start</p>
     </div>
@@ -34,11 +33,15 @@
     <p class="bottom-instruction">PULL &amp; RELEASE THE ARROW TO HIT THE CAKE</p>
   </div>
 
-  <!-- STAGE 4: Dramatic "Happy Birthday" Wipe -->
+  <!-- STAGE 4: Expanding Light Blue Reveal & Letter-by-Letter "Happy Birthday" -->
   <div id="stage-banner" class="stage">
+    <div id="blue-expand-circle" class="expand-circle"></div>
     <div class="banner-content">
       <p class="wish-text">make a wish...</p>
-      <h1 class="big-title">Happy<br>Birthday</h1>
+      <h1 class="big-title" id="animated-birthday-text">
+        <span class="word" id="word-happy">Happy</span>
+        <span class="word" id="word-birthday">Birthday</span>
+      </h1>
       <div class="underline"></div>
       <p class="sub-wish">to someone worth celebrating</p>
     </div>
@@ -68,10 +71,23 @@
   </div>
 
   <script>
-    // Helper to switch stages smoothly
     function showStage(id) {
       document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
+    }
+
+    // Split "Happy" and "Birthday" into individual animated letter spans
+    function splitLetters(elementId, startDelay) {
+      const el = document.getElementById(elementId);
+      const text = el.textContent.trim();
+      el.innerHTML = '';
+      text.split('').forEach((char, index) => {
+        const span = document.createElement('span');
+        span.textContent = char;
+        span.className = 'letter-pop';
+        span.style.animationDelay = `${startDelay + index * 0.08}s`;
+        el.appendChild(span);
+      });
     }
 
     // ==========================================
@@ -134,7 +150,6 @@
     }
     animateFireworks();
 
-    // Automatically move to Stage 2 ("Unwrap it") after 3.5 seconds
     setTimeout(() => {
       clearInterval(fwInterval);
       showStage('stage-unwrap');
@@ -169,7 +184,7 @@
       function onDown(e) {
         if (arrow.fired) return;
         const pos = getPos(e);
-        if (Math.hypot(pos.x - arrow.x, pos.y - arrow.y) < 80) {
+        if (Math.hypot(pos.x - arrow.x, pos.y - arrow.y) < 85) {
           isDragging = true;
         }
       }
@@ -185,7 +200,6 @@
       function onUp() {
         if (!isDragging) return;
         isDragging = false;
-        // Launch towards the target cake at top-center
         const targetX = canvas.width / 2;
         const targetY = canvas.height * 0.24;
         const angle = Math.atan2(targetY - arrow.y, targetX - arrow.x);
@@ -205,14 +219,14 @@
       function drawSling() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        // Draw bow arc
+        // Bow arc
         ctx.strokeStyle = '#334155';
         ctx.lineWidth = 4;
         ctx.beginPath();
         ctx.arc(anchor.x, anchor.y, 42, -Math.PI * 0.75, Math.PI * 0.25);
         ctx.stroke();
 
-        // Draw elastic string
+        // Elastic string
         ctx.strokeStyle = '#94a3b8';
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -227,7 +241,6 @@
         ctx.lineTo(botTip.x, botTip.y);
         ctx.stroke();
 
-        // Update & draw arrow
         if (arrow.fired) {
           arrow.x += arrow.vx;
           arrow.y += arrow.vy;
@@ -253,7 +266,7 @@
         ctx.stroke();
         ctx.restore();
 
-        // Check hit on cake target
+        // Hit detection
         if (arrow.fired && Math.hypot(arrow.x - targetX, arrow.y - targetY) < 55) {
           triggerBirthdayReveal();
           return;
@@ -267,13 +280,19 @@
     }
 
     // ==========================================
-    // STAGE 4 -> STAGE 5: WIPE & FINAL LETTER
+    // STAGE 4 -> STAGE 5: EXPANDING LIGHT BLUE & FORMING TEXT
     // ==========================================
     function triggerBirthdayReveal() {
+      // Prepare letter-by-letter spans before showing Stage 4
+      splitLetters('word-happy', 0.7);
+      splitLetters('word-birthday', 1.15);
+
       showStage('stage-banner');
+
+      // Transition to final card after the full reveal finishes
       setTimeout(() => {
         showStage('stage-final');
-      }, 3200);
+      }, 4200);
     }
   </script>
 </body>
