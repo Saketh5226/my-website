@@ -3,92 +3,278 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Birthday! 🎂</title>
+  <title>A Surprise For You 🎁</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Screen 1: Playful Brotherly Intro -->
-  <div class="container" id="intro-screen">
-    <div class="badge">TOP SECRET // SIBLING ACCESS ONLY</div>
-    <h1>Happy Birthday, Sis! 🎉</h1>
-    <p class="subtitle">Before you unlock your birthday message, answer one quick question honestly...</p>
-    
-    <div class="question-box">
-      <p class="question">Who is officially the smarter, cooler sibling?</p>
-      <div class="btn-group">
-        <button id="bro-btn" class="btn primary">Obviously You (My Brother) 😎</button>
-        <button id="sis-btn" class="btn secondary">Me, Clearly 👑</button>
-      </div>
-      <p id="tease-msg" class="tease-text"></p>
+  <!-- STAGE 1: Fireworks Canvas -->
+  <div id="stage-fireworks" class="stage active">
+    <canvas id="fireworks-canvas"></canvas>
+  </div>
+
+  <!-- STAGE 2: Dark Gift Card ("Unwrap it") -->
+  <div id="stage-unwrap" class="stage">
+    <div class="stars"></div>
+    <div class="gift-card">
+      <div class="gift-icon">🎁</div>
+      <p class="eyebrow">A SURPRISE FOR</p>
+      <h1 class="script-name">[Sister's Name]</h1>
+      <p class="made-by">[Your Name] made this — just for you.</p>
+      <button id="unwrap-btn" class="glow-btn">Unwrap it</button>
+      <p class="hint">🔊 Turn up your volume / tap to start</p>
     </div>
   </div>
 
-  <!-- Screen 2: The Actual Birthday Card & Memories (Hidden at first) -->
-  <div class="container hidden" id="card-screen">
-    <div class="confetti-banner">✨ LEVEL UP DAY ✨</div>
-    <h1>To My Favorite Trouble-Maker</h1>
-    
-    <!-- Photo Frame (Replace photo1.jpg with your actual photo filename) -->
-    <div class="photo-frame">
-      <img src="photo1.jpeg" alt="Us together" onerror="this.style.display='none'">
-      <p class="caption">Still stuck with me for life 🤝</p>
-    </div>
+  <!-- STAGE 3: Interactive Pull & Release Target -->
+  <div id="stage-target" class="stage">
+    <p class="top-note">a little something, for you</p>
+    <div id="target-icon" class="target-item">🎂</div>
+    <canvas id="sling-canvas"></canvas>
+    <p class="bottom-instruction">PULL &amp; RELEASE THE ARROW TO HIT THE CAKE</p>
+  </div>
 
-    <div class="letter">
-      <p>Happy Birthday!</p>
-      <p>
-        Even though I roast you 90% of the time, I’m genuinely proud of everything you’re doing. 
-        No matter where life takes us, I’ve always got your back—unless you take the last slice of food, then we have a problem.
-      </p>
-      <p>Have the best year ahead. Treat incoming soon! 🍕</p>
-      <p class="sign-off">— Your Brother</p>
+  <!-- STAGE 4: Dramatic "Happy Birthday" Wipe -->
+  <div id="stage-banner" class="stage">
+    <div class="banner-content">
+      <p class="wish-text">make a wish...</p>
+      <h1 class="big-title">Happy<br>Birthday</h1>
+      <div class="underline"></div>
+      <p class="sub-wish">to someone worth celebrating</p>
     </div>
+  </div>
 
-    <button id="celebrate-btn" class="btn primary">Tap for Extra Birthday Luck 🎈</button>
-    <p id="luck-counter" class="luck-text"></p>
+  <!-- STAGE 5: Your Final Brotherly Photo & Letter -->
+  <div id="stage-final" class="stage">
+    <div class="final-card">
+      <div class="badge">✨ OFFICIAL SIBLING EDITION ✨</div>
+      <h2>To My Favorite Trouble-Maker</h2>
+
+      <div class="photo-frame">
+        <img src="photo1.jpeg" alt="Us together" onerror="this.style.display='none'">
+        <p class="caption">Still stuck with me for life 🤝</p>
+      </div>
+
+      <div class="letter">
+        <p>Happy Birthday!</p>
+        <p>
+          Even though I roast you 90% of the time, I’m genuinely proud of everything you’re doing. 
+          No matter where life takes us, I’ve always got your back—unless you take the last slice of food, then we have a problem.
+        </p>
+        <p>Have the best year ahead. Treat incoming soon! 🍕</p>
+        <p class="sign-off">— [Your Name]</p>
+      </div>
+    </div>
   </div>
 
   <script>
-    const sisBtn = document.getElementById("sis-btn");
-    const broBtn = document.getElementById("bro-btn");
-    const teaseMsg = document.getElementById("tease-msg");
-    const introScreen = document.getElementById("intro-screen");
-    const cardScreen = document.getElementById("card-screen");
-    const celebrateBtn = document.getElementById("celebrate-btn");
-    const luckCounter = document.getElementById("luck-counter");
+    // Helper to switch stages smoothly
+    function showStage(id) {
+      document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
 
-    const excuses = [
-      "Nice try, button temporarily broken 🚫",
-      "System error: Factually incorrect 😂",
-      "Come on, it's your birthday, don't lie!",
-      "Okay fine, click the other button to get your card!"
-    ];
-    let clickCount = 0;
+    // ==========================================
+    // STAGE 1: BLOOMING FIREWORKS (3.5 SECONDS)
+    // ==========================================
+    const fwCanvas = document.getElementById('fireworks-canvas');
+    const fwCtx = fwCanvas.getContext('2d');
+    fwCanvas.width = window.innerWidth;
+    fwCanvas.height = window.innerHeight;
 
-    // Playful dodge/tease when she clicks "Me, Clearly"
-    sisBtn.addEventListener("click", () => {
-      teaseMsg.textContent = excuses[clickCount % excuses.length];
-      clickCount++;
-      // Slightly move the button on screen
-      const randomX = (Math.random() - 0.5) * 80;
-      const randomY = (Math.random() - 0.5) * 40;
-      sisBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    const colors = ['#f59e0b', '#38bdf8', '#fb7185', '#34d399', '#a78bfa'];
+    let bursts = [];
+
+    function createBurst() {
+      const x = Math.random() * fwCanvas.width * 0.8 + fwCanvas.width * 0.1;
+      const y = Math.random() * fwCanvas.height * 0.7 + fwCanvas.height * 0.1;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const petals = 12;
+      for (let i = 0; i < petals; i++) {
+        const angle = (Math.PI * 2 / petals) * i;
+        bursts.push({
+          x, y,
+          vx: Math.cos(angle) * (1.5 + Math.random() * 1.5),
+          vy: Math.sin(angle) * (1.5 + Math.random() * 1.5),
+          radius: 4 + Math.random() * 4,
+          color,
+          alpha: 1
+        });
+      }
+    }
+
+    let fwInterval = setInterval(createBurst, 350);
+    createBurst();
+    createBurst();
+
+    function animateFireworks() {
+      fwCtx.fillStyle = 'rgba(248, 246, 240, 0.25)';
+      fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+      bursts.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= 0.015;
+        if (p.alpha <= 0) {
+          bursts.splice(index, 1);
+        } else {
+          fwCtx.save();
+          fwCtx.globalAlpha = p.alpha;
+          fwCtx.beginPath();
+          fwCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          fwCtx.fillStyle = p.color;
+          fwCtx.fill();
+          fwCtx.restore();
+        }
+      });
+
+      if (document.getElementById('stage-fireworks').classList.contains('active')) {
+        requestAnimationFrame(animateFireworks);
+      }
+    }
+    animateFireworks();
+
+    // Automatically move to Stage 2 ("Unwrap it") after 3.5 seconds
+    setTimeout(() => {
+      clearInterval(fwInterval);
+      showStage('stage-unwrap');
+    }, 3500);
+
+    // ==========================================
+    // STAGE 2 -> STAGE 3: UNWRAP BUTTON
+    // ==========================================
+    document.getElementById('unwrap-btn').addEventListener('click', () => {
+      showStage('stage-target');
+      initSlingGame();
     });
 
-    // Unlock the real card when she clicks the brother button
-    broBtn.addEventListener("click", () => {
-      introScreen.classList.add("hidden");
-      cardScreen.classList.remove("hidden");
-    });
+    // ==========================================
+    // STAGE 3: PULL & RELEASE BOW/ARROW GAME
+    // ==========================================
+    function initSlingGame() {
+      const canvas = document.getElementById('sling-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
 
-    // Fun interactive counter on the card
-    let wishes = 0;
-    celebrateBtn.addEventListener("click", () => {
-      wishes++;
-      luckCounter.textContent = `🎉 +${wishes} Birthday Luck & Good Vibes added!`;
-    });
+      const anchor = { x: canvas.width * 0.28, y: canvas.height * 0.68 };
+      let arrow = { x: anchor.x, y: anchor.y, vx: 0, vy: 0, fired: false };
+      let isDragging = false;
+
+      function getPos(e) {
+        const touch = e.touches ? e.touches[0] : e;
+        return { x: touch.clientX, y: touch.clientY };
+      }
+
+      function onDown(e) {
+        if (arrow.fired) return;
+        const pos = getPos(e);
+        if (Math.hypot(pos.x - arrow.x, pos.y - arrow.y) < 80) {
+          isDragging = true;
+        }
+      }
+
+      function onMove(e) {
+        if (!isDragging) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        arrow.x = pos.x;
+        arrow.y = pos.y;
+      }
+
+      function onUp() {
+        if (!isDragging) return;
+        isDragging = false;
+        // Launch towards the target cake at top-center
+        const targetX = canvas.width / 2;
+        const targetY = canvas.height * 0.24;
+        const angle = Math.atan2(targetY - arrow.y, targetX - arrow.x);
+        const speed = 18;
+        arrow.vx = Math.cos(angle) * speed;
+        arrow.vy = Math.sin(angle) * speed;
+        arrow.fired = true;
+      }
+
+      canvas.addEventListener('mousedown', onDown);
+      canvas.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+      canvas.addEventListener('touchstart', onDown, { passive: false });
+      canvas.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onUp);
+
+      function drawSling() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Draw bow arc
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(anchor.x, anchor.y, 42, -Math.PI * 0.75, Math.PI * 0.25);
+        ctx.stroke();
+
+        // Draw elastic string
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        const topTip = { x: anchor.x - 30, y: anchor.y - 30 };
+        const botTip = { x: anchor.x + 30, y: anchor.y + 30 };
+        ctx.moveTo(topTip.x, topTip.y);
+        if (!arrow.fired) {
+          ctx.lineTo(arrow.x, arrow.y);
+        } else {
+          ctx.lineTo(anchor.x, anchor.y);
+        }
+        ctx.lineTo(botTip.x, botTip.y);
+        ctx.stroke();
+
+        // Update & draw arrow
+        if (arrow.fired) {
+          arrow.x += arrow.vx;
+          arrow.y += arrow.vy;
+        }
+
+        const targetX = canvas.width / 2;
+        const targetY = canvas.height * 0.24;
+        const angle = arrow.fired
+          ? Math.atan2(arrow.vy, arrow.vx)
+          : Math.atan2(targetY - arrow.y, targetX - arrow.x);
+
+        ctx.save();
+        ctx.translate(arrow.x, arrow.y);
+        ctx.rotate(angle);
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-25, 0);
+        ctx.lineTo(25, 0);
+        ctx.lineTo(15, -7);
+        ctx.moveTo(25, 0);
+        ctx.lineTo(15, 7);
+        ctx.stroke();
+        ctx.restore();
+
+        // Check hit on cake target
+        if (arrow.fired && Math.hypot(arrow.x - targetX, arrow.y - targetY) < 55) {
+          triggerBirthdayReveal();
+          return;
+        }
+
+        if (document.getElementById('stage-target').classList.contains('active')) {
+          requestAnimationFrame(drawSling);
+        }
+      }
+      drawSling();
+    }
+
+    // ==========================================
+    // STAGE 4 -> STAGE 5: WIPE & FINAL LETTER
+    // ==========================================
+    function triggerBirthdayReveal() {
+      showStage('stage-banner');
+      setTimeout(() => {
+        showStage('stage-final');
+      }, 3200);
+    }
   </script>
-
 </body>
 </html>
