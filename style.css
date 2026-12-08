@@ -145,84 +145,92 @@ body {
   font-weight: 700;
 }
 
-/* STAGE 4: Expanding Light Blue Wipe & Letter-by-Letter Reveal */
+/* STAGE 4: Very Light Blue Reveal & Letter-by-Letter Text */
 #stage-banner {
   background: #f5f0e6;
-  color: #0f172a;
   text-align: center;
   overflow: hidden;
 }
 
-/* Expanding light blue circle starting from the cake target (top 24%, left 50%) */
 .expand-circle {
   position: absolute;
   top: 24%;
   left: 50%;
   width: 40px;
   height: 40px;
-  background: radial-gradient(circle at center, #bae6fd 0%, #7dd3fc 60%, #38bdf8 100%);
+  background: radial-gradient(circle at center, #f0f9ff 0%, #e0f2fe 55%, #bae6fd 100%);
   border-radius: 50%;
   transform: translate(-50%, -50%) scale(0);
-  animation: expandFill 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: expandFill 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   z-index: 1;
 }
 
 .banner-content {
   position: relative;
   z-index: 2;
+  max-width: 400px;
+  width: 100%;
+  padding: 0 14px;
 }
 
 .wish-text {
   font-family: 'Playfair Display', serif;
   font-style: italic;
-  font-size: 1.25rem;
-  color: #0369a1;
+  font-size: 1.15rem;
+  color: #0284c7;
   opacity: 0;
-  margin-bottom: 0.6rem;
-  animation: softFadeUp 0.6s ease 0.45s forwards;
+  margin-bottom: 0.35rem;
+  animation: softFadeUp 0.5s ease 0.4s forwards;
 }
 
 .big-title {
   font-family: 'Playfair Display', serif;
-  font-size: 3.6rem;
-  line-height: 1.08;
+  font-size: 2.5rem;
+  line-height: 1.15;
   color: #0c4a6e;
-  margin-bottom: 0.85rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.word {
-  display: inline-block;
-}
-
-/* Individual forming letter animation */
-.letter-pop {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(28px) scale(0.75);
-  filter: blur(4px);
-  animation: letterForm 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  min-height: 3rem;
+  margin-bottom: 0.55rem;
 }
 
 .underline {
-  width: 150px;
-  height: 4px;
-  background: #0284c7;
+  width: 130px;
+  height: 3.5px;
+  background: #38bdf8;
   margin: 0 auto 1rem;
   border-radius: 2px;
   transform: scaleX(0);
-  animation: drawLine 0.6s ease 1.85s forwards;
+  transition: transform 0.45s ease;
 }
 
-.sub-wish {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 1.1rem;
+.underline.show-line {
+  transform: scaleX(1);
+}
+
+.pookie-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.55;
   color: #0369a1;
-  opacity: 0;
-  animation: softFadeUp 0.6s ease 2.15s forwards;
+  min-height: 7.5rem;
+  margin-bottom: 1.4rem;
+}
+
+.next-btn {
+  background: #0284c7;
+  color: #ffffff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3);
+  animation: softFadeUp 0.4s ease forwards;
+}
+
+.next-btn.hidden {
+  display: none;
 }
 
 /* STAGE 5: Final Photo & Brotherly Letter */
@@ -307,24 +315,6 @@ body {
 @keyframes expandFill {
   0% { transform: translate(-50%, -50%) scale(0); }
   100% { transform: translate(-50%, -50%) scale(65); }
-}
-
-@keyframes letterForm {
-  0% {
-    opacity: 0;
-    transform: translateY(28px) scale(0.75);
-    filter: blur(4px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
-}
-
-@keyframes drawLine {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
 }
 
 @keyframes softFadeUp {
